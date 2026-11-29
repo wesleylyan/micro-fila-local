@@ -21,3 +21,10 @@ Pensado para quem trabalha via terminal sem GPU ou com pouca RAM e quer evitar d
 ## Status
 
 Estrutura inicial em construção (esqueletos e módulos base sendo implementados passo a passo).
+
+## Como testar
+
+Na raiz do repositório, execute o pipeline básico do teste de arquivos:
+
+```bash
+python -m exemplos.pipeline_basico
