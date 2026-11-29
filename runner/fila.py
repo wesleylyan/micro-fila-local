@@ -86,6 +86,17 @@ class FilaSQLite:
                 (erro[:500], item_id),
             )
 
+    def reabrir_falhas(self) -> int:
+        with self._conectar() as conn:
+            cur = conn.execute(
+                """
+                UPDATE itens_fila
+                SET status = 'pending', erro = NULL
+                WHERE status = 'failed'
+                """
+            )
+            return cur.rowcount
+
     def resumo(self) -> Dict[str, int]:
         with self._conectar() as conn:
             rows = conn.execute(
